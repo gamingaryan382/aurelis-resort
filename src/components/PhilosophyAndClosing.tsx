@@ -40,7 +40,7 @@ export function PhilosophyAndClosing() {
 
         <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center py-24">
           <p className="text-[11px] tracking-[0.36em] uppercase text-[#D6BC8B] mb-5">
-            Aurelis Resort &amp; Spa
+            Aurelis Resort
           </p>
           <h2 className="font-serif font-light text-4xl sm:text-6xl lg:text-7xl leading-[0.98] tracking-[-0.02em] uppercase text-[#FAF7F0]">
             Your Extraordinary
@@ -218,7 +218,7 @@ export function PhilosophyAndClosing() {
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] tracking-[0.2em] uppercase text-[#FAF7F0]/75">
             <span>
-              © {new Date().getFullYear()} AURELIS RESORT &amp; SPA · Concept
+              © {new Date().getFullYear()} AURELIS RESORT · Concept
               Portfolio Project
             </span>
             <span>Fictional Brand · Illustrative Concept Pricing</span>

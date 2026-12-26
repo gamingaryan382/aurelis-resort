@@ -19,18 +19,18 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "AURELIS RESORT & SPA | Beyond the Horizon. Within Your World.",
+  title: "AURELIS RESORT | Beyond the Horizon. Within Your World.",
   description:
     "An ultra-luxury coastal architectural sanctuary where travertine minimalism meets turquoise waters, overwater residences, private yachting, and hydro-thermal wellness.",
   keywords: [
-    "Aurelis Resort & Spa",
+    "Aurelis Resort",
     "Ultra-luxury coastal resort",
     "Overwater private residences",
     "Architectural sanctuary",
     "Luxury hospitality",
   ],
   openGraph: {
-    title: "AURELIS RESORT & SPA — Beyond the Horizon. Within Your World.",
+    title: "AURELIS RESORT — Beyond the Horizon. Within Your World.",
     description:
       "Discover a world where extraordinary architecture meets the untouched beauty of nature.",
     type: "website",

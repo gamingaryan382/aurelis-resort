@@ -79,7 +79,7 @@ export function Navbar() {
               AURELIS
             </span>
             <span className="text-[9px] tracking-[0.38em] uppercase text-[#C6A870] mt-1 font-sans">
-              Resort &amp; Spa
+              Resort
             </span>
           </a>
 
@@ -213,7 +213,7 @@ export function Navbar() {
                   AURELIS
                 </p>
                 <p className="text-[9px] tracking-[0.38em] uppercase text-[#C6A870] mt-1">
-                  Resort &amp; Spa
+                  Resort
                 </p>
               </div>
               <button

@@ -68,7 +68,7 @@ export function HeroSection() {
       >
         <Image
           src="/images/hero-resort.webp"
-          alt="Aurelis Resort and Spa oceanfront limestone architecture and infinity pool at golden hour"
+          alt="Aurelis Resort oceanfront limestone architecture and infinity pool at golden hour"
           fill
           priority
           sizes="100vw"
