@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ocean-deep: #091B26;
+  --color-ocean: #0E2B3B;
+  --color-ivory: #F7F3EB;
+  --color-ivory-soft: #FAF7F0;
+  --color-gold: #C6A870;
+  --color-gold-light: #D6BC8B;
+  --color-sand: #E4DAC8;
+  --color-sand-dark: #CBBBA0;
+  --color-tropical: #1E3A2F;
+  --color-charcoal: #1C1F22;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #091b26;
+    color: #1c1f22;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, sans-serif;
+    background-color: #f7f3eb;
+    color: #1c1f22;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+
+  /* Custom refined focus ring */
+  :focus-visible {
+    outline: 2px solid #c6a870;
+    outline-offset: 3px;
+  }
+}
+
+/* Custom subtle editorial scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #091b26;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c6a870;
+}
+
+/* Architectural hairline utility */
+.hairline-gold {
+  border-color: rgba(198, 168, 112, 0.35);
+}
+
+.hairline-sand {
+  border-color: rgba(203, 187, 160, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
