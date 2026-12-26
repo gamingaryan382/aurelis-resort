@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    unoptimized: true,
+    deviceSizes: [640, 750, 828, 1080, 1200, 1440],
+    formats: ["image/webp"],
+    qualities: [75, 82],
   },
   turbopack: {
     root: __dirname,

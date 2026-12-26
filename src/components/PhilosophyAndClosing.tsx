@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { useResort } from "@/context/ResortContext";
+import { getImageBlur } from "@/data/imageBlurs";
 
 export function PhilosophyAndClosing() {
   const { scrollToSection } = useResort();
@@ -25,6 +26,10 @@ export function PhilosophyAndClosing() {
           src="/images/closing-sunset.webp"
           alt="Aurelis Resort oceanfront villa illuminated at golden sunset"
           fill
+          decoding="async"
+          quality={75}
+          placeholder="blur"
+          blurDataURL={getImageBlur("/images/closing-sunset.webp")}
           sizes="100vw"
           className="object-cover object-center"
         />

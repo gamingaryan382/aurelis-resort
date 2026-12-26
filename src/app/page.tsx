@@ -1,4 +1,5 @@
 import dynamic from "next/dynamic";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { Navbar } from "@/components/Navbar";
 import { VillaScrollJourney } from "@/components/VillaScrollJourney";
 import { DestinationSection } from "@/components/DestinationSection";
@@ -22,6 +23,7 @@ const PhilosophyAndClosing = dynamic(() =>
 export default function Home() {
   return (
     <>
+      <SmoothScroll />
       <Navbar />
       <main id="main-content">
         <VillaScrollJourney />

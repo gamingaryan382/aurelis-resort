@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Waves } from "lucide-react";
 import { RESIDENCES, formatConceptPrice } from "@/data/resortData";
+import { getImageBlur } from "@/data/imageBlurs";
 import { useResort } from "@/context/ResortContext";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,16 +21,17 @@ export function ResidencesSection() {
       if (poolWaveRef.current) {
         gsap.fromTo(
           poolWaveRef.current,
-          { scaleX: 0.92, opacity: 0.55 },
+          { scaleX: 0.94, opacity: 0.6 },
           {
-            scaleX: 1.06,
+            scaleX: 1.04,
             opacity: 1,
             ease: "none",
+            force3D: true,
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top 85%",
               end: "top 25%",
-              scrub: 0.7,
+              scrub: true,
             },
           }
         );
@@ -40,21 +42,20 @@ export function ResidencesSection() {
         gsap.fromTo(
           card,
           {
-            y: 72 + index * 14,
-            opacity: 0.15,
-            scale: 0.96,
+            y: 64 + index * 12,
+            opacity: 0.18,
           },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
             ease: "power2.out",
             force3D: true,
             scrollTrigger: {
               trigger: sectionRef.current,
               start: `top ${88 - index * 4}%`,
-              end: `top ${30 - index * 3}%`,
-              scrub: 0.5,
+              end: `top ${32 - index * 3}%`,
+              scrub: true,
+              fastScrollEnd: true,
             },
           }
         );
@@ -159,13 +160,18 @@ export function ResidencesSection() {
                   src={res.primaryImage}
                   alt={res.name}
                   fill
+                  loading="eager"
+                  decoding="async"
+                  quality={75}
+                  placeholder="blur"
+                  blurDataURL={getImageBlur(res.primaryImage)}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#091B26] via-[#091B26]/20 to-transparent" />
 
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="px-2.5 py-1 bg-[#091B26]/80 backdrop-blur-sm border border-[#C6A870]/40 text-[9px] tracking-[0.22em] uppercase text-[#D6BC8B]">
+                  <span className="px-2.5 py-1 bg-[#091B26]/92 border border-[#C6A870]/40 text-[9px] tracking-[0.22em] uppercase text-[#D6BC8B]">
                     0{idx + 1} · {res.areaSqm} m²
                   </span>
                   <span className="w-8 h-8 border border-[#FAF7F0]/35 bg-[#091B26]/65 flex items-center justify-center text-[#FAF7F0] group-hover:bg-[#C6A870] group-hover:text-[#091B26] group-hover:border-[#C6A870] transition-colors">

@@ -5,6 +5,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useResort } from "@/context/ResortContext";
 import { CurrencyCode } from "@/data/resortData";
+import { setSmoothScrollPaused } from "@/components/SmoothScroll";
 
 const NAV_LINKS = [
   { label: "The Resort", href: "#destination" },
@@ -41,9 +42,11 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    setSmoothScrollPaused(mobileOpen);
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
+      setSmoothScrollPaused(false);
     };
   }, [mobileOpen]);
 
@@ -68,7 +71,7 @@ export function Navbar() {
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
-              window.scrollTo({ top: 0, behavior: "smooth" });
+              scrollToSection("hero");
             }}
             className="group flex flex-col items-start focus-visible:outline-none"
           >

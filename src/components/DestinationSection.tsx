@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getImageBlur } from "@/data/imageBlurs";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,11 +17,11 @@ export function DestinationSection() {
       if (imageWrapRef.current) {
         gsap.fromTo(
           imageWrapRef.current,
-          { yPercent: -6, scale: 1.08 },
+          { yPercent: -5 },
           {
-            yPercent: 6,
-            scale: 1.02,
+            yPercent: 5,
             ease: "none",
+            force3D: true,
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top bottom",
@@ -92,6 +93,11 @@ export function DestinationSection() {
             src="/images/destination-sanctuary.webp"
             alt="Aerial perspective of Aurelis limestone cliffs, private white sand beach, and tropical pavilions"
             fill
+            loading="eager"
+            decoding="async"
+            quality={75}
+            placeholder="blur"
+            blurDataURL={getImageBlur("/images/destination-sanctuary.webp")}
             sizes="100vw"
             className="object-cover object-center"
           />

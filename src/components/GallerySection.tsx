@@ -7,6 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { AnimatePresence, motion } from "framer-motion";
 import { Expand, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { GALLERY_PHOTOS, GalleryPhoto } from "@/data/resortData";
+import { getImageBlur } from "@/data/imageBlurs";
+import { setSmoothScrollPaused } from "@/components/SmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,11 +57,12 @@ export function GallerySection() {
           {
             xPercent: -24,
             ease: "none",
+            force3D: true,
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: true,
             },
           }
         );
@@ -72,11 +75,12 @@ export function GallerySection() {
           {
             xPercent: 4,
             ease: "none",
+            force3D: true,
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.9,
+              scrub: true,
             },
           }
         );
@@ -101,6 +105,7 @@ export function GallerySection() {
   }, [photoCount]);
 
   useEffect(() => {
+    setSmoothScrollPaused(lightboxIndex !== null);
     if (lightboxIndex === null) return;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
@@ -111,6 +116,7 @@ export function GallerySection() {
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      setSmoothScrollPaused(false);
       window.removeEventListener("keydown", onKey);
     };
   }, [lightboxIndex, closeLightbox, showPrev, showNext]);
@@ -150,6 +156,11 @@ export function GallerySection() {
           src={photo.src}
           alt={`${photo.title} — ${photo.locationNote}`}
           fill
+          loading="eager"
+          decoding="async"
+          quality={75}
+          placeholder="blur"
+          blurDataURL={getImageBlur(photo.src)}
           sizes="(max-width: 640px) 78vw, 540px"
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />

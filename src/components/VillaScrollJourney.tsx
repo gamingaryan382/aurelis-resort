@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown } from "lucide-react";
 import { PoolWaterOverlay } from "./PoolWaterOverlay";
+import { getImageBlur } from "@/data/imageBlurs";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,11 +40,10 @@ function applyLayerStyle(
 ) {
   if (!el) return;
   if (opacity <= 0.002) {
-    el.style.visibility = "hidden";
+    // Keep GPU layer resident with opacity: 0 (avoid visibility: hidden which evicts VRAM)
     el.style.opacity = "0";
     return;
   }
-  el.style.visibility = "visible";
   el.style.opacity = opacity.toFixed(3);
   el.style.transform = `translate3d(0,0,0) scale(${scale.toFixed(4)})`;
 }
@@ -63,9 +63,13 @@ export function VillaScrollJourney() {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const progressTextRef = useRef<HTMLSpanElement>(null);
 
-  // Defer loading Shots 2-5 until first scroll/wheel/touch or 1.8s idle
-  // so initial network & main thread decode only Shot 1 (~284 KB) cleanly.
+  // Mount Shots 2-5 as soon as Shot 1 loads, idle frame hits (~300ms), or user interacts
+  // so every frame is fetched and GPU-decoded BEFORE scroll reaches Shot 2.
   const [mountRestShots, setMountRestShots] = useState(false);
+
+  const triggerMountRestShots = () => {
+    setMountRestShots(true);
+  };
 
   useEffect(() => {
     let done = false;
@@ -74,15 +78,17 @@ export function VillaScrollJourney() {
       done = true;
       setMountRestShots(true);
     };
-    const timer = window.setTimeout(mount, 1800);
+    const timer = window.setTimeout(mount, 450);
     window.addEventListener("scroll", mount, { once: true, passive: true });
     window.addEventListener("wheel", mount, { once: true, passive: true });
     window.addEventListener("touchstart", mount, { once: true, passive: true });
+    window.addEventListener("pointerdown", mount, { once: true, passive: true });
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", mount);
       window.removeEventListener("wheel", mount);
       window.removeEventListener("touchstart", mount);
+      window.removeEventListener("pointerdown", mount);
     };
   }, []);
 
@@ -171,8 +177,8 @@ export function VillaScrollJourney() {
           {/* 1. Pool View (Instant LCP priority) */}
           <div
             ref={poolRef}
-            className="absolute inset-0"
-            style={{ opacity: 1, visibility: "visible" }}
+            className="absolute inset-0 pointer-events-none"
+            style={{ opacity: 1, willChange: "opacity, transform" }}
           >
             <Image
               src="/images/hero-resort.webp"
@@ -180,17 +186,23 @@ export function VillaScrollJourney() {
               fill
               priority
               fetchPriority="high"
+              quality={82}
+              placeholder="blur"
+              blurDataURL={getImageBlur("/images/hero-resort.webp")}
+              onLoad={() => {
+                window.setTimeout(triggerMountRestShots, 120);
+              }}
               sizes="100vw"
               className="object-cover object-bottom"
             />
             <PoolWaterOverlay />
           </div>
 
-          {/* 2–5. Follow-up Architectural Shots (wrappers always mounted so ScrollTrigger never resets) */}
+          {/* 2–5. Follow-up Architectural Shots (compositor-resident so scroll reveals stay 60fps) */}
           <div
             ref={propertyRef}
-            className="absolute inset-0"
-            style={{ opacity: 0, visibility: "hidden" }}
+            className="absolute inset-0 pointer-events-none"
+            style={{ opacity: 0, willChange: "opacity, transform" }}
           >
             {mountRestShots && (
               <Image
@@ -199,6 +211,9 @@ export function VillaScrollJourney() {
                 fill
                 loading="eager"
                 decoding="async"
+                quality={75}
+                placeholder="blur"
+                blurDataURL={getImageBlur("/images/destination-sanctuary.webp")}
                 sizes="100vw"
                 className="object-cover object-center"
               />
@@ -207,8 +222,8 @@ export function VillaScrollJourney() {
 
           <div
             ref={floorRef}
-            className="absolute inset-0"
-            style={{ opacity: 0, visibility: "hidden" }}
+            className="absolute inset-0 pointer-events-none"
+            style={{ opacity: 0, willChange: "opacity, transform" }}
           >
             {mountRestShots && (
               <Image
@@ -217,6 +232,9 @@ export function VillaScrollJourney() {
                 fill
                 loading="eager"
                 decoding="async"
+                quality={75}
+                placeholder="blur"
+                blurDataURL={getImageBlur("/images/villa-oceanfront.webp")}
                 sizes="100vw"
                 className="object-cover object-bottom"
               />
@@ -225,8 +243,8 @@ export function VillaScrollJourney() {
 
           <div
             ref={bedroomRef}
-            className="absolute inset-0"
-            style={{ opacity: 0, visibility: "hidden" }}
+            className="absolute inset-0 pointer-events-none"
+            style={{ opacity: 0, willChange: "opacity, transform" }}
           >
             {mountRestShots && (
               <Image
@@ -235,6 +253,9 @@ export function VillaScrollJourney() {
                 fill
                 loading="eager"
                 decoding="async"
+                quality={75}
+                placeholder="blur"
+                blurDataURL={getImageBlur("/images/villa-garden.webp")}
                 sizes="100vw"
                 className="object-cover object-center"
               />
@@ -243,8 +264,8 @@ export function VillaScrollJourney() {
 
           <div
             ref={balconyRef}
-            className="absolute inset-0"
-            style={{ opacity: 0, visibility: "hidden" }}
+            className="absolute inset-0 pointer-events-none"
+            style={{ opacity: 0, willChange: "opacity, transform" }}
           >
             {mountRestShots && (
               <>
@@ -254,6 +275,9 @@ export function VillaScrollJourney() {
                   fill
                   loading="eager"
                   decoding="async"
+                  quality={75}
+                  placeholder="blur"
+                  blurDataURL={getImageBlur("/images/villa-overwater.webp")}
                   sizes="100vw"
                   className="object-cover object-center"
                 />

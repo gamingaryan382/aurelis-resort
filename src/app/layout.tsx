@@ -53,7 +53,7 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${jakarta.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#F7F3EB] text-[#1C1F22] font-sans selection:bg-[#C6A870]/30 selection:text-[#091B26] overflow-x-hidden">
+      <body className="min-h-screen bg-[#F7F3EB] text-[#1C1F22] font-sans selection:bg-[#C6A870]/30 selection:text-[#091B26] overflow-x-clip">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#091B26] focus:text-[#F7F3EB] focus:px-5 focus:py-3 focus:text-xs focus:tracking-[0.2em] focus:uppercase focus:outline-none focus:ring-2 focus:ring-[#C6A870]"

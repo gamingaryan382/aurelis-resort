@@ -1,7 +1,8 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback } from "react";
+import React, { createContext, useContext, useState, useCallback, useEffect } from "react";
 import { CurrencyCode, Residence } from "@/data/resortData";
+import { getLenis, setSmoothScrollPaused } from "@/components/SmoothScroll";
 
 interface ResortContextValue {
   currency: CurrencyCode;
@@ -34,11 +35,28 @@ export function ResortProvider({ children }: { children: React.ReactNode }) {
     setActiveModalResidence(null);
   }, []);
 
+  useEffect(() => {
+    setSmoothScrollPaused(activeModalResidence !== null);
+  }, [activeModalResidence]);
+
   const scrollToSection = useCallback((sectionId: string) => {
     const cleanId = sectionId.replace(/^#/, "");
+    const lenis = getLenis();
+    if (cleanId === "hero" || cleanId === "top") {
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 1.15 });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
     const el = document.getElementById(cleanId);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (lenis) {
+        lenis.scrollTo(el, { duration: 1.15 });
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
   }, []);
 
