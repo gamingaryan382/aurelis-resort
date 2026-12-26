@@ -56,9 +56,9 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+        className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
           scrolled
-            ? "bg-[#091B26]/95 backdrop-blur-md border-b border-[#C6A870]/25 py-3.5 shadow-[0_8px_30px_rgba(9,27,38,0.22)]"
+            ? "bg-[#091B26]/98 border-b border-[#C6A870]/25 py-3.5 shadow-[0_8px_30px_rgba(9,27,38,0.22)]"
             : "bg-gradient-to-b from-[#091B26]/65 via-[#091B26]/25 to-transparent py-5 lg:py-6"
         }`}
       >

@@ -51,7 +51,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable} scroll-smooth antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} antialiased`}
     >
       <body className="min-h-screen bg-[#F7F3EB] text-[#1C1F22] font-sans selection:bg-[#C6A870]/30 selection:text-[#091B26] overflow-x-hidden">
         <a

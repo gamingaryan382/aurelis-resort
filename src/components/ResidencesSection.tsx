@@ -40,22 +40,21 @@ export function ResidencesSection() {
         gsap.fromTo(
           card,
           {
-            y: 110 + index * 22,
-            opacity: 0.08,
-            scale: 0.94,
-            clipPath: "inset(38% 0% 0% 0%)",
+            y: 72 + index * 14,
+            opacity: 0.15,
+            scale: 0.96,
           },
           {
             y: 0,
             opacity: 1,
             scale: 1,
-            clipPath: "inset(0% 0% 0% 0%)",
             ease: "power2.out",
+            force3D: true,
             scrollTrigger: {
               trigger: sectionRef.current,
               start: `top ${88 - index * 4}%`,
-              end: `top ${25 - index * 3}%`,
-              scrub: 0.8,
+              end: `top ${30 - index * 3}%`,
+              scrub: 0.5,
             },
           }
         );

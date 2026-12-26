@@ -19,7 +19,20 @@
   html {
     background-color: #091b26;
     color: #1c1f22;
-    scroll-behavior: smooth;
+  }
+
+  @keyframes poolShimmerSlide {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(25%, 0, 0);
+    }
+  }
+
+  .pool-shimmer-layer {
+    animation: poolShimmerSlide 12s linear infinite alternate;
+    will-change: transform;
   }
 
   body {
